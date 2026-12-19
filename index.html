@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="SpeedDqie: игры и сайты на HTML и не только.">
+<title>SpeedDqie — игры и сайты на HTML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBF8FF; --on-bg:#1B1B23;
+    --surf-hi:#EFECF5; --surf-hst:#E4E1EB;
+    --on-var:#46464F;
+    --pri:#4355D6; --on-pri:#FFFFFF;
+    --sec-c:#E1E0F9; --on-sec-c:#191A2C;
+    --hero:#4355D6;
+    --y:#FFE49A; --on-y:#3B2F00;
+    --l:#E4E0FF; --on-l:#1E1A55;
+    --g:#C4F0CB; --on-g:#08391A;
+    --ic-a:#DFE1FF; --on-ic-a:#000F5C;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --gs:"Google Sans","Google Sans Flex",Inter,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root {
+      --bg:#131318; --on-bg:#E4E1EA;
+      --surf-hi:#1F1F26; --surf-hst:#2E2D35;
+      --on-var:#C7C5D0;
+      --pri:#B9C3FF; --on-pri:#0A1A8F;
+      --sec-c:#424559; --on-sec-c:#E1E0F9;
+      --hero:#2A3BBB;
+      --y:#574500; --on-y:#FFE49A;
+      --l:#3D3780; --on-l:#E4E0FF;
+      --g:#1C4F2C; --on-g:#C4F0CB;
+      --ic-a:#2A3BBB; --on-ic-a:#DFE1FF;
+    }
+  }
+
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    font:400 1rem/1.6 Inter, system-ui, sans-serif;
+    background:var(--bg); color:var(--on-bg);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:112px;
+  }
+  a { color:inherit; text-decoration:none; }
+  ul { list-style:none; }
+  h1, h2, h3, .gs { font-family:var(--gs); }
+  :focus-visible { outline:3px solid var(--pri); outline-offset:3px; }
+  .hero :focus-visible { outline-color:#fff; }
+
+  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  .i { width:24px; height:24px; fill:currentColor; flex:none; }
+
+  /* state layer */
+  .st { position:relative; overflow:hidden; isolation:isolate; cursor:pointer; }
+  .st::after { content:""; position:absolute; inset:0; background:currentColor; opacity:0; transition:opacity .2s; z-index:-1; }
+  .st:hover::after { opacity:.08; }
+  .st:active::after { opacity:.14; }
+
+  /* top bar */
+  .top { display:flex; align-items:center; justify-content:space-between; padding-top:20px; padding-bottom:20px; }
+  .brand { display:flex; align-items:center; gap:12px; font:700 1.375rem var(--gs); letter-spacing:-.02em; }
+  .cookie { position:relative; width:48px; height:48px; display:grid; place-items:center; color:var(--pri); }
+  .cookie svg { position:absolute; inset:0; width:100%; height:100%; }
+  .cookie b { position:relative; font:700 .875rem var(--gs); color:var(--on-pri); }
+  .top-act { display:flex; gap:8px; }
+  .ib {
+    width:48px; height:48px; display:grid; place-items:center; border-radius:50%;
+    background:var(--surf-hst); color:var(--on-var);
+    transition:border-radius .4s var(--spring);
+  }
+  .ib:hover { border-radius:16px; }
+
+  /* buttons */
+  .acts { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn {
+    display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 28px;
+    border-radius:28px; font:500 1.0625rem var(--gs);
+    transition:border-radius .4s var(--spring), transform .4s var(--spring);
+  }
+  .btn:hover { border-radius:18px; }
+  .btn:active { border-radius:14px; transform:scale(.97); }
+  .b-w { background:#fff; color:#2A3BBB; }
+  .b-g { background:rgb(255 255 255 / .16); color:#fff; }
+  .b-p { background:var(--pri); color:var(--on-pri); }
+  .b-t { background:var(--sec-c); color:var(--on-sec-c); }
+
+  /* hero */
+  .hero {
+    background:var(--hero); color:#fff; border-radius:56px;
+    padding:clamp(28px,5vw,64px);
+    display:grid; grid-template-columns:1.3fr .7fr; gap:32px; align-items:center;
+    min-height:min(620px, calc(100svh - 140px)); overflow:hidden;
+  }
+  .chip {
+    display:inline-flex; align-items:center; gap:10px; height:40px; padding:0 18px 0 12px;
+    border-radius:20px; background:rgb(255 255 255 / .16); font:500 .9375rem var(--gs); margin-bottom:28px;
+  }
+  .chip svg { width:20px; height:20px; color:#FFD54A; }
+  .hero h1 {
+    font-size:clamp(2.5rem, 6.4vw, 5.5rem); line-height:1.02; letter-spacing:-.035em;
+    font-weight:700; margin-bottom:40px; text-wrap:balance;
+  }
+  .shapes { position:relative; width:100%; max-width:420px; aspect-ratio:1; justify-self:end; }
+  .sh { position:absolute; }
+  .sh svg { width:100%; height:100%; display:block; }
+  .sh.big { left:4%; top:10%; width:66%; aspect-ratio:1; color:#FFD54A; display:grid; place-items:center; }
+  .sh.big svg { position:absolute; inset:0; animation:spin 48s linear infinite; }
+  .sh.big b { position:relative; font:700 clamp(2rem,5vw,3.5rem) var(--gs); color:#3B2F00; letter-spacing:-.03em; }
+  .sh.sun { right:0; top:0; width:34%; color:#FF9EC7; }
+  .sh.clv { right:4%; bottom:2%; width:42%; color:#8FE3A5; animation:spin 36s linear infinite reverse; }
+  .sh.pill { left:0; bottom:8%; width:44%; height:15%; border-radius:999px; background:#9FD8FF; transform:rotate(-18deg); }
+  .sh.dot { left:50%; bottom:0; width:16%; aspect-ratio:1; border-radius:50%; background:#E4E0FF; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* sections */
+  .sec { padding-top:clamp(72px,10vw,128px); scroll-margin-top:0; }
+  .sec h2 { font-size:clamp(2rem,4.4vw,3.5rem); line-height:1.08; letter-spacing:-.025em; font-weight:600; margin-bottom:14px; text-wrap:balance; }
+  .lead { font-size:1.125rem; color:var(--on-var); max-width:56ch; margin-bottom:40px; }
+
+  /* project cards */
+  .cards { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+  .card {
+    --r:40px;
+    grid-column:span 6; min-height:340px; padding:28px 28px 32px;
+    display:flex; flex-direction:column; gap:56px;
+    background:var(--cb); color:var(--cf); border-radius:var(--r);
+    transition:border-radius .5s var(--spring);
+  }
+  .cards .card:nth-child(1) { grid-column:span 7; --r:56px 20px 56px 20px; }
+  .cards .card:nth-child(2) { grid-column:span 5; --r:20px 56px 20px 56px; }
+  .cards .card:nth-child(3) { grid-column:span 12; min-height:280px; }
+  .card:hover { --r:28px; }
+  .card.y { --cb:var(--y); --cf:var(--on-y); }
+  .card.l { --cb:var(--l); --cf:var(--on-l); }
+  .card.g { --cb:var(--g); --cf:var(--on-g); }
+  .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  .tag {
+    display:inline-flex; align-items:center; height:36px; padding:0 16px; border-radius:18px;
+    background:color-mix(in srgb, var(--cf) 12%, transparent); font:500 .9375rem var(--gs);
+  }
+  .go {
+    width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+    background:var(--cf); color:var(--cb);
+    transition:border-radius .5s var(--spring);
+  }
+  .go svg { transition:transform .5s var(--spring); }
+  .card:hover .go { border-radius:18px; }
+  .card:hover .go svg { transform:rotate(45deg); }
+  .cb { margin-top:auto; }
+  .card h3 { font-size:clamp(1.75rem,3vw,2.5rem); line-height:1.1; letter-spacing:-.02em; font-weight:600; margin-bottom:12px; }
+  .card p { font-size:1.0625rem; max-width:46ch; opacity:.85; }
+
+  /* developers */
+  .dev { display:grid; grid-template-columns:5fr 7fr; gap:48px; align-items:start; }
+  .dev-h { position:sticky; top:24px; }
+  .dev-h p { font-size:1.125rem; color:var(--on-var); margin-bottom:32px; max-width:46ch; }
+  .seg { display:flex; flex-direction:column; gap:4px; }
+  .seg li {
+    --r:12px; padding:24px 28px; background:var(--surf-hi); border-radius:var(--r);
+    transition:border-radius .5s var(--spring);
+  }
+  .seg li:first-child { --r:32px 32px 12px 12px; }
+  .seg li:last-child { --r:12px 12px 32px 32px; }
+  .seg li:hover { --r:32px; }
+  .seg strong { display:block; font:600 1.25rem/1.3 var(--gs); margin-bottom:4px; }
+  .seg span { color:var(--on-var); }
+
+  /* links */
+  .links { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .lk {
+    --r:40px; display:flex; flex-direction:column; gap:20px; padding:32px;
+    background:var(--surf-hi); border-radius:var(--r);
+    transition:border-radius .5s var(--spring);
+  }
+  .lk:hover { --r:20px 56px 20px 56px; }
+  .ico {
+    width:64px; height:64px; border-radius:50%; display:grid; place-items:center;
+    background:var(--ib); color:var(--if);
+    transition:border-radius .5s var(--spring), transform .5s var(--spring);
+  }
+  .lk:hover .ico { border-radius:20px; transform:rotate(-8deg); }
+  .lk:nth-child(1) { --ib:var(--ic-a); --if:var(--on-ic-a); }
+  .lk:nth-child(2) { --ib:var(--g); --if:var(--on-g); }
+  .lk:nth-child(3) { --ib:var(--l); --if:var(--on-l); }
+  .lk h3 { font-size:1.5rem; line-height:1.2; font-weight:600; margin-bottom:8px; }
+  .lk p { color:var(--on-var); }
+  .handle {
+    margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+    height:44px; padding:0 16px 0 20px; border-radius:22px; background:var(--surf-hst);
+    font:500 1rem var(--gs);
+  }
+  .handle .i { width:20px; height:20px; }
+
+  .foot { padding-top:64px; color:var(--on-var); font-size:.9375rem; }
+
+  /* floating nav */
+  .fnav {
+    position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:50;
+    display:flex; gap:4px; padding:6px; border-radius:34px;
+    background:var(--surf-hst); box-shadow:0 6px 24px rgb(0 0 0 / .18);
+  }
+  .fnav a {
+    display:flex; align-items:center; gap:8px; height:52px; padding:0 20px; border-radius:26px;
+    font:500 .9375rem var(--gs); color:var(--on-var); white-space:nowrap;
+    transition:background .3s, color .3s;
+  }
+  .fnav a.on { background:var(--pri); color:var(--on-pri); }
+
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; border-radius:40px; min-height:0; }
+    .shapes { max-width:300px; justify-self:center; }
+    .cards .card:nth-child(n) { grid-column:1 / -1; min-height:300px; }
+    .dev, .links { grid-template-columns:1fr; }
+    .dev-h { position:static; }
+  }
+  @media (max-width:560px) {
+    .fnav a:not(.on) span { display:none; }
+    .fnav a { padding:0 16px; }
+    .btn { padding:0 22px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
+  <symbol id="dc" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 24"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></symbol>
+  <symbol id="ap" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
+  <symbol id="cd" viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></symbol>
+  <symbol id="lk" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="SpeedDqie, наверх">
+    <span class="cookie"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" data-s="9,.07"/></svg><b>SD</b></span>
+    SpeedDqie
+  </a>
+  <div class="top-act">
+    <a class="ib" href="https://github.com/dqiemar" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
+    <a class="ib" href="https://discord.gg/EaG32dUGb7" target="_blank" rel="noopener" aria-label="Discord"><svg class="i"><use href="#dc"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <span class="chip">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" data-s="8,.14"/></svg>
+          Игры и сайты на HTML и не только
+        </span>
+        <h1>SpeedDqie. Полезные проекты для интернета.</h1>
+        <div class="acts">
+          <a class="btn b-w st" href="#projects">Смотреть проекты</a>
+          <a class="btn b-g st" href="#dev">Исходный код</a>
+        </div>
+      </div>
+      <div class="shapes" aria-hidden="true">
+        <div class="sh big"><svg viewBox="0 0 100 100"><path fill="currentColor" data-s="9,.07"/></svg><b>SD</b></div>
+        <div class="sh sun"><svg viewBox="0 0 100 100"><path fill="currentColor" data-s="8,.12"/></svg></div>
+        <div class="sh clv"><svg viewBox="0 0 100 100"><path fill="currentColor" data-s="4,.22"/></svg></div>
+        <div class="sh pill"></div>
+        <div class="sh dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap sec">
+    <h2>Проекты</h2>
+    <p class="lead">Игры и инструменты от SpeedDqie. Нажмите на карточку, чтобы открыть проект.</p>
+    <div class="cards">
+      <a class="card y st" href="https://dqiemar.github.io/stoptime" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="tag">Игра в браузере</span>
+          <span class="go"><svg class="i"><use href="#ar"/></svg></span>
+        </div>
+        <div class="cb">
+          <h3>Останови время</h3>
+          <p>Игра, нацеленная на развитие реакции. Работает прямо в браузере без лишних установок.</p>
+        </div>
+      </a>
+      <a class="card l st" href="https://dqiemar.github.io/prompts" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="tag">Нейросети</span>
+          <span class="go"><svg class="i"><use href="#ar"/></svg></span>
+        </div>
+        <div class="cb">
+          <h3>PromptAI</h3>
+          <p>Список промптов для нейросетей. Сохраняйте свои варианты и скачивайте лучшие находки.</p>
+        </div>
+      </a>
+      <a class="card g st" href="https://github.com/dqiemar/zombie" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="tag">Игра на C++</span>
+          <span class="go"><svg class="i"><use href="#ar"/></svg></span>
+        </div>
+        <div class="cb">
+          <h3>Zombie Survival</h3>
+          <p>Игра про зомби выживание на C++. Где ты должен убивать зомби, собирать с них ресурсы, и строить вспомогательные постройки.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="dev" class="wrap sec dev">
+    <div class="dev-h">
+      <h2>Открытый исходный код. Полная свобода.</h2>
+      <p>Мы верим в прозрачность и совместную работу. Весь наш код доступен публично. Вы можете изучать его, форкать, предлагать изменения и использовать в своих проектах.</p>
+      <div class="acts">
+        <a class="btn b-p st" href="https://github.com/dqiemar" target="_blank" rel="noopener"><svg class="i"><use href="#gh"/></svg>GitHub</a>
+        <a class="btn b-t st" href="https://discord.gg/EaG32dUGb7" target="_blank" rel="noopener"><svg class="i"><use href="#dc"/></svg>Discord</a>
+      </div>
+    </div>
+    <ul class="seg">
+      <li><strong>Полный открытый исходный код</strong><span>Каждый файл, каждая строчка кода доступна на GitHub. Никаких скрытых модулей.</span></li>
+      <li><strong>Лицензия MIT</strong><span>Вы можете свободно использовать, изменять и распространять наш код в своих проектах.</span></li>
+      <li><strong>Документация</strong><span>В каждом репозитории есть README с подробным описанием, как запустить и собрать проект.</span></li>
+      <li><strong>Активное сообщество</strong><span>Наш Discord-сервер — это место, где можно задать вопрос и получить помощь от других разработчиков.</span></li>
+      <li><strong>Пул-реквесты и форки</strong><span>Мы всегда рады предложениям. Если у вас есть идея, как улучшить проект — смело создавайте PR.</span></li>
+    </ul>
+  </section>
+
+  <section id="links" class="wrap sec">
+    <h2>Полезные ссылки</h2>
+    <p class="lead">Всё, что нужно для связи с нами и слежения за проектами.</p>
+    <div class="links">
+      <a class="lk st" href="https://github.com/dqiemar" target="_blank" rel="noopener">
+        <span class="ico"><svg class="i"><use href="#gh"/></svg></span>
+        <div><h3>GitHub профиль</h3><p>Основной аккаунт разработчика. Здесь лежат все проекты и код.</p></div>
+        <span class="handle">dqiemar<svg class="i"><use href="#ar"/></svg></span>
+      </a>
+      <a class="lk st" href="https://github.com/gamertive" target="_blank" rel="noopener">
+        <span class="ico"><svg class="i"><use href="#gh"/></svg></span>
+        <div><h3>GitHub профиль</h3><p>Аккаунт нашего разработчика в команде. Он тоже выпускает новые сайты и игры.</p></div>
+        <span class="handle">gamertive<svg class="i"><use href="#ar"/></svg></span>
+      </a>
+      <a class="lk st" href="https://discord.gg/EaG32dUGb7" target="_blank" rel="noopener">
+        <span class="ico"><svg class="i"><use href="#dc"/></svg></span>
+        <div><h3>Discord сервер</h3><p>Общайся с разработчиками, задавай вопросы и следи за новостями.</p></div>
+        <span class="handle">Присоединиться<svg class="i"><use href="#ar"/></svg></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">© 2026 SpeedDqie</footer>
+
+<nav class="fnav" aria-label="Разделы сайта">
+  <a class="st" href="#projects"><svg class="i"><use href="#ap"/></svg><span>Проекты</span></a>
+  <a class="st" href="#dev"><svg class="i"><use href="#cd"/></svg><span>Разработчикам</span></a>
+  <a class="st" href="#links"><svg class="i"><use href="#lk"/></svg><span>Ресурсы</span></a>
+</nav>
+
+<script>
+  // Material-style "flower" shapes (cookie, sunny, clover) drawn from a lobed radius
+  document.querySelectorAll('path[data-s]').forEach(function (p) {
+    var s = p.dataset.s.split(',').map(Number), n = s[0], a = s[1], d = '';
+    for (var i = 0; i <= 160; i++) {
+      var t = i / 160 * Math.PI * 2, r = 50 * (1 + a * Math.cos(n * t)) / (1 + a);
+      d += (i ? 'L' : 'M') + (50 + r * Math.cos(t)).toFixed(2) + ' ' + (50 + r * Math.sin(t)).toFixed(2);
+    }
+    p.setAttribute('d', d + 'Z');
+  });
+
+  // highlight the current section in the floating nav
+  var secs = ['projects', 'dev', 'links'].map(function (id) { return document.getElementById(id); });
+  var nav = document.querySelectorAll('.fnav a');
+  function spy() {
+    var cur = -1;
+    secs.forEach(function (s, k) { if (s.getBoundingClientRect().top < innerHeight * 0.45) cur = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) cur = secs.length - 1;
+    nav.forEach(function (a, k) {
+      a.classList.toggle('on', k === cur);
+      if (k === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+</script>
+</body>
+</html>
